@@ -1,9 +1,7 @@
 import { spawn } from "node:child_process";
-import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const script = fileURLToPath(new URL("../hooks/boyscout.py", import.meta.url));
-export const sessionHash = (/** @type {string} */ id) => createHash("sha256").update(id).digest("hex");
 
 /** Run the shared engine without a shell. Never retain input, log it, or reject a hook.
  * @param {string} event

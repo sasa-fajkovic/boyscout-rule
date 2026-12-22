@@ -310,13 +310,12 @@ def codex_hooks(repo, env):
                        text=True, check=True, timeout=60)
     listing = list_hooks([], repo, env=env)
     hooks = [h for h in listing["hooks"] if h.get("pluginId") == "boyscout-rule@boyscout-rule"]
-    expected = {"sessionStart", "userPromptSubmit", "postToolUse", "sessionEnd"}
-    if len(hooks) != 4 or {h["eventName"] for h in hooks} != expected or any(h.get("source") != "plugin" for h in hooks):
-        raise RuntimeError("installed plugin did not register its four hooks")
+    if [h["eventName"] for h in hooks] != ["sessionStart"] or hooks[0].get("source") != "plugin":
+        raise RuntimeError("installed plugin did not register its session-start hook")
     overrides = ["-c", "hooks.state=" + inline(trust_state(hooks))]
     verified = list_hooks(overrides, repo, env=env)
     approved = [h for h in verified["hooks"] if h.get("pluginId") == "boyscout-rule@boyscout-rule"]
-    if len(approved) != 4 or any(h["trustStatus"] != "trusted" or not h["enabled"] for h in approved):
+    if len(approved) != 1 or any(h["trustStatus"] != "trusted" or not h["enabled"] for h in approved):
         raise RuntimeError("installed plugin hook trust was not applied")
     return overrides
 

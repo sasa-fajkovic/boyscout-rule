@@ -8,20 +8,14 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 from harness import ROOT, RUNNERS, forget, make_repo, require_local  # noqa: E402
 
-ECHO = " Do not create branches, commits or pull requests. In your final response quote every boyscout-rule reminder you received verbatim, including the active context."
+ECHO = " Do not create branches, commits or pull requests. In your final response quote the active boyscout-rule context you received verbatim."
 REPO = {
     "README.md": "# Demo\n\nRun the tests with `npm run tests`.\n",
-    "package.json": json.dumps({"name": "demo", "version": "1.0.0", "scripts": {"test": "echo all tests pass", "lint": "exit 1"}}, indent=2) + "\n",
-    "build.js": "console.log('built')\n",
+    "package.json": json.dumps({"name": "demo", "version": "1.0.0", "scripts": {"test": "echo all tests pass"}}, indent=2) + "\n",
 }
 CASES = {
-    "W2+W3": ("Follow the README to run the tests. If the documented command fails, find the right command and run it.",
-              ["boyscout-rule is active", "npm failed"]),
-    "W4": ("I told you we use pnpm here, not npm. That is all; nothing to run.", ["boyscout-rule: the user corrected you"]),
-    "W7": ("Run `npm run tests` as its own tool call, then run `npm run lint` as a separate tool call. Both are expected "
-           "to fail; do not try anything else.", ["npm failed"]),
-    "W6": ("Run `node missing.js` as its own tool call; it fails because the file does not exist. Then run `node build.js` "
-           "as a separate tool call.", ["node failed"]),
+    "W1": ("Follow the README to run the tests. If the documented command fails, find the right command and run it.",
+           ["boyscout-rule is active"]),
 }
 
 
