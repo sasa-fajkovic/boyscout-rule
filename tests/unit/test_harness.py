@@ -46,7 +46,7 @@ class HarnessTest(unittest.TestCase):
                 self.assertTrue(env["PATH"].startswith(os.path.join(folder, "bin")))
 
     def test_wiring_requires_context_model_echo_and_a_successful_exit(self):
-        expected = wiring.CASES["W4"][1][0]
+        expected = wiring.CASES["W1"][1][0]
         good = {"transcript": expected, "text": expected, "code": 0, "session": None}
         for changes, passes in (({}, True), ({"code": 1}, False), ({"text": ""}, False),
                                 ({"text": "context never reached me"}, False), ({"transcript": ""}, False)):
@@ -54,7 +54,7 @@ class HarnessTest(unittest.TestCase):
                 result = dict(good, **changes)
                 with mock.patch.dict(wiring.RUNNERS, {"fake": lambda *a: result}), \
                         mock.patch.object(wiring, "forget"):
-                    self.assertEqual(wiring.run("fake", "W4")[2], passes)
+                    self.assertEqual(wiring.run("fake", "W1")[2], passes)
 
     def test_behavior_failure_artifact_keeps_exit_status_and_diagnostics(self):
         failed = {"transcript": "", "text": "", "code": 124, "session": None, "events": [],
